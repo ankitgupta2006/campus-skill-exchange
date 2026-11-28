@@ -33,12 +33,20 @@
             placeholder="Enter your email"
             required
           /><label for="loginPassword">Password</label
-          ><input
-            type="password"
-            id="loginPassword"
-            placeholder="Enter your password"
-            required
-          /><button type="submit" class="button">Sign In</button>
+          ><div class="password-field">
+            <input
+              type="password"
+              id="loginPassword"
+              placeholder="Enter your password"
+              required
+            /><button
+              type="button"
+              class="password-toggle"
+              aria-label="Show password"
+              aria-controls="loginPassword"
+              aria-pressed="false"
+            >Show</button>
+          </div><button type="submit" class="button">Sign In</button>
         </form>
         <p class="form-link">
           Don't have an account? <a href="register.html">Create one</a>

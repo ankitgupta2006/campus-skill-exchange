@@ -34,6 +34,27 @@ function getValue(id) {
   return field ? field.value.trim() : "";
 }
 
+document.querySelectorAll(".password-toggle").forEach((toggle) => {
+  toggle.addEventListener("click", function () {
+    const passwordField = document.getElementById(
+      toggle.getAttribute("aria-controls"),
+    );
+
+    if (!passwordField) {
+      return;
+    }
+
+    const isVisible = passwordField.type === "text";
+    passwordField.type = isVisible ? "password" : "text";
+    toggle.textContent = isVisible ? "Show" : "Hide";
+    toggle.setAttribute(
+      "aria-label",
+      isVisible ? "Show password" : "Hide password",
+    );
+    toggle.setAttribute("aria-pressed", String(!isVisible));
+  });
+});
+
 const registerForm = document.getElementById("registerForm");
 
 if (registerForm) {
